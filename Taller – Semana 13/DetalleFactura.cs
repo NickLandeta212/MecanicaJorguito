@@ -11,7 +11,7 @@ namespace Taller___Semana_13
 
         public int FacturaId { get; set; }
         public int ProductoId { get; set; }
-        public string NombreProducto { get; set; } = string.Empty;
+        public string NombreProducto { get; set; } = "";
         public decimal Precio { get; set; }
         public int Cantidad { get; set; }
         public decimal Subtotal { get; set; }

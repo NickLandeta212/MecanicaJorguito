@@ -47,23 +47,27 @@ public partial class MenuPage : ContentPage
                 producto.Cantidad--;
     }
 
-    private void OnDescuentoToggled(object? sender, ToggledEventArgs e) => UpdateTotal();
+    private void OnDescuentoChanged(object? sender, CheckedChangedEventArgs e)
+    {
+        UpdateTotal();
+    }
 
-    // Total del catálogo: subtotal menos descuento, sin IVA.
     private void UpdateTotal()
     {
         var subtotal = _productos.Sum(m => m.Subtotal);
 
-        swDescuento.IsEnabled = Factura.PermiteDescuento(subtotal);
-        if (!swDescuento.IsEnabled)
-            swDescuento.IsToggled = false;
+        // Actividad 2: el descuento solo se puede marcar si el subtotal supera $50
+        chkDescuento.IsEnabled = subtotal > Factura.LimiteDescuento;
+        if (!chkDescuento.IsEnabled)
+            chkDescuento.IsChecked = false;
 
-        var factura = new Factura();
-        factura.Calcular(subtotal, swDescuento.IsToggled);
+        decimal descuento = 0;
+        if (chkDescuento.IsChecked)
+            descuento = Factura.CalcularDescuento(subtotal);
 
-        lblDescuento.IsVisible = factura.Descuento > 0;
-        lblDescuento.Text = $"Descuento aplicado (5%): -${factura.Descuento:F2}";
-        lblTotal.Text = $"Total: ${factura.Subtotal - factura.Descuento:F2}";
+        lblDescuento.IsVisible = descuento > 0;
+        lblDescuento.Text = $"Descuento aplicado (5%): -${descuento:F2}";
+        lblTotal.Text = $"Total: ${subtotal - descuento:F2}";
     }
 
     private async void OnGenerarFacturaClicked(object? sender, EventArgs e)
@@ -79,9 +83,15 @@ public partial class MenuPage : ContentPage
         var factura = new Factura
         {
             NumeroFactura = $"FAC-{DateTime.Now:yyyyMMddHHmmss}",
-            Fecha = DateTime.Now
+            Fecha = DateTime.Now,
+            Subtotal = productosSeleccionados.Sum(m => m.Subtotal),
         };
-        factura.Calcular(productosSeleccionados.Sum(m => m.Subtotal), swDescuento.IsToggled);
+
+        if (chkDescuento.IsChecked)
+            factura.Descuento = Factura.CalcularDescuento(factura.Subtotal);
+
+        factura.Impuesto = Factura.CalcularIva(factura.Subtotal - factura.Descuento);
+        factura.Total = factura.Subtotal - factura.Descuento + factura.Impuesto;
 
         var facturaId = await _databaseService.SaveFacturaAsync(factura, productosSeleccionados);
         factura.Id = facturaId;
