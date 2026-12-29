@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Taller___Semana_13"
+             x:Class="Taller___Semana_13.FacturaPage"
+             Title="Factura">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Border BackgroundColor="Chocolate" StrokeThickness="0" Padding="20">
+                <VerticalStackLayout>
+                    <Label Text="MECÁNICA JORGUITO GUAYACO"
+                           FontSize="20" FontAttributes="Bold"
+                           TextColor="White" HorizontalOptions="Center" />
+                    <Label Text="FACTURA DE VENTA"
+                           FontSize="16" TextColor="White"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                <Label Grid.Column="0" x:Name="lblNumero"
+                       Text="Número: " FontSize="14" FontAttributes="Bold" />
+                <Label Grid.Column="1" x:Name="lblFecha"
+                       Text="Fecha: " FontSize="14" FontAttributes="Bold" />
+            </Grid>
+
+            <Label Text="DETALLE:" FontSize="16" FontAttributes="Bold" TextColor="Chocolate" />
+
+            <CollectionView x:Name="DetalleCollectionView">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="local:DetalleFactura">
+                        <Grid Padding="5">
+                            <Border BackgroundColor="LightGray" StrokeThickness="0" Padding="15">
+                                <VerticalStackLayout>
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Grid.Column="0"
+                                               Text="{Binding NombreProducto}" TextColor="Black"
+                                               FontSize="14" FontAttributes="Bold" />
+                                        <Label Grid.Column="1"
+                                               Text="{Binding Precio, StringFormat='${0:F2}'}"
+                                               FontSize="14" TextColor="Black" />
+                                    </Grid>
+                                    <Grid ColumnDefinitions="*,Auto">
+                                        <Label Grid.Column="0"
+                                               Text="{Binding Cantidad, StringFormat='Cantidad: {0}'}"
+                                               FontSize="12" TextColor="Black" />
+                                        <Label Grid.Column="1"
+                                               Text="{Binding Subtotal, StringFormat='${0:F2}'}"
+                                               FontSize="14" FontAttributes="Bold" TextColor="Chocolate" />
+                                    </Grid>
+                                </VerticalStackLayout>
+                            </Border>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Border BackgroundColor="Khaki" StrokeThickness="0" Padding="20">
+                <VerticalStackLayout>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="Subtotal:" FontSize="14" TextColor="Black" />
+                        <Label Grid.Column="1" x:Name="lblSubtotal" FontSize="14"
+                               FontAttributes="Bold" TextColor="Black" />
+                    </Grid>
+                    <!-- Actividad 2: solo se muestra si la factura tiene descuento -->
+                    <Grid x:Name="filaDescuento" ColumnDefinitions="*,Auto" IsVisible="False">
+                        <Label Grid.Column="0" Text="Descuento aplicado (5%):" FontSize="14" TextColor="DarkGreen" />
+                        <Label Grid.Column="1" x:Name="lblDescuento" FontSize="14"
+                               FontAttributes="Bold" TextColor="DarkGreen" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="IVA (15%):" FontSize="14" TextColor="Black" />
+                        <Label Grid.Column="1" x:Name="lblImpuesto" FontSize="14"
+                               FontAttributes="Bold" TextColor="Black" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0" Text="TOTAL:"
+                               FontSize="18" FontAttributes="Bold" TextColor="Black" />
+                        <Label Grid.Column="1" x:Name="lblTotal"
+                               FontSize="18" FontAttributes="Bold" TextColor="Chocolate" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                <Button Text="NUEVA COMPRA"
+                        BackgroundColor="Chocolate" TextColor="White"
+                        WidthRequest="150" Clicked="OnNuevaCompraClicked" />
+                <Button Text="SALIR"
+                        BackgroundColor="DarkSlateGray" TextColor="White"
+                        WidthRequest="100" Clicked="OnSalirClicked" />
+            </HorizontalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

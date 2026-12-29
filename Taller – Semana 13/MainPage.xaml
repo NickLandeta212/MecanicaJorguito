@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Taller___Semana_13.MainPage">
+
+    <VerticalStackLayout VerticalOptions="Center" Spacing="30" Padding="20">
+
+        <Label Text="🔧" FontSize="80" HorizontalOptions="Center" />
+
+        <Label Text="MECÁNICA JORGUITO GUAYACO"
+               FontSize="28" FontAttributes="Bold"
+               TextColor="{AppThemeBinding Light=DarkSlateGray, Dark=White}"
+               HorizontalTextAlignment="Center"
+               HorizontalOptions="Center" />
+
+        <Label Text="Sistema de Ventas"
+               FontSize="16" TextColor="Gray"
+               HorizontalOptions="Center" />
+
+        <Button x:Name="btnIngresar"
+                Text="INGRESAR"
+                BackgroundColor="Chocolate" TextColor="White"
+                FontSize="18" CornerRadius="10"
+                WidthRequest="200" HeightRequest="50"
+                Clicked="OnIngresarClicked" />
+
+    </VerticalStackLayout>
+
+</ContentPage>
